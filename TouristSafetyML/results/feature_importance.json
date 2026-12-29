@@ -1,0 +1,471 @@
+{
+    "risk_harassment": [
+        {
+            "feature": "is_beach",
+            "importance_mean": 0.2974873448363252,
+            "importance_std": 0.04246657923063511
+        },
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.2805045678267263,
+            "importance_std": 0.04003702093835367
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": 0.15206341999964046,
+            "importance_std": 0.030035171102749635
+        },
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.11674555199970511,
+            "importance_std": 0.023059760163584127
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": 0.06522361110503237,
+            "importance_std": 0.020295648753006774
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.04633166181059205,
+            "importance_std": 0.025013539488937787
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.029379121633663297,
+            "importance_std": 0.009148488464108949
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.018298066620527863,
+            "importance_std": 0.01367392160482463
+        },
+        {
+            "feature": "lat",
+            "importance_mean": 0.01413424667559825,
+            "importance_std": 0.011490564572942947
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": 0.004018207270718032,
+            "importance_std": 0.007941591438474553
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": 0.0020100906565572287,
+            "importance_std": 0.006030271969671686
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        }
+    ],
+    "risk_pickpocket": [
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.08736623172636711,
+            "importance_std": 0.015729995688879395
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.06848409916116494,
+            "importance_std": 0.017947905331900063
+        },
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.05612715268523242,
+            "importance_std": 0.023800265471690694
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.05502571523074028,
+            "importance_std": 0.012831355290416537
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": 0.022243720273782974,
+            "importance_std": 0.009856877246895808
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": 0.0012536408299185342,
+            "importance_std": 0.00961309733684804
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.0003318148530025766,
+            "importance_std": 0.00099544455900773
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": 0.0002232621841634863,
+            "importance_std": 0.0025273927401720927
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "lat",
+            "importance_mean": -0.008452786676203672,
+            "importance_std": 0.005080883769287792
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": -0.05312092677290751,
+            "importance_std": 0.014999819556561414
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": -0.12032947912225256,
+            "importance_std": 0.0240594158927353
+        }
+    ],
+    "risk_scam": [
+        {
+            "feature": "lat",
+            "importance_mean": 0.024702327809285718,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.019761862247428576,
+            "importance_std": 0.009880931123714288
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": 0.015179570213958559,
+            "importance_std": 0.012391585458224413
+        },
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.015179570213958559,
+            "importance_std": 0.012391585458224413
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": 0.007682887654247367,
+            "importance_std": 0.011728113927593334
+        },
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.003332163617216205,
+            "importance_std": 0.012320902475449803
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.002732910761783047,
+            "importance_std": 0.016296587116733145
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": -0.009226376937086922,
+            "importance_std": 0.011299957835222845
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": -0.010926223365305705,
+            "importance_std": 0.019518649875025985
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": -0.011501813060201116,
+            "importance_std": 0.011342710073365138
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": -0.0376898535916049,
+            "importance_std": 0.01690095718279384
+        }
+    ],
+    "risk_bag_snatching": [
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.4037044394089683,
+            "importance_std": 0.03255197901183869
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.198016839887692,
+            "importance_std": 0.03546478549418571
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": 0.08236015669904236,
+            "importance_std": 0.02719992590833283
+        },
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.07551398084062375,
+            "importance_std": 0.03765701599246044
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.0434094929647814,
+            "importance_std": 0.023526820415328255
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": 0.006935771638360966,
+            "importance_std": 0.008627080297180362
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.004169526354712594,
+            "importance_std": 0.006152130909066938
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": -0.0006405906917784198,
+            "importance_std": 0.0019217720753352595
+        },
+        {
+            "feature": "lat",
+            "importance_mean": -0.05940844644195278,
+            "importance_std": 0.01798478032845945
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": -0.06889651219233336,
+            "importance_std": 0.018557026138126816
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": -0.07278425260260024,
+            "importance_std": 0.016923579675867145
+        }
+    ],
+    "risk_theft": [
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.33109579541795126,
+            "importance_std": 0.022522345699086933
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": 0.12242203991227822,
+            "importance_std": 0.01483963501789393
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.11497578880342818,
+            "importance_std": 0.029074593771078634
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": 0.11000592143159031,
+            "importance_std": 0.019611396762424307
+        },
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.0537487473084808,
+            "importance_std": 0.016874751220912258
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": 0.01989905156706222,
+            "importance_std": 0.006739701130831693
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.007974154422113067,
+            "importance_std": 0.0037809990318966383
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": 0.00414850611019405,
+            "importance_std": 0.007434038108627531
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": -0.0008163236793942263,
+            "importance_std": 0.002448971038182679
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": -0.0032086945786548695,
+            "importance_std": 0.004458246995202312
+        },
+        {
+            "feature": "lat",
+            "importance_mean": -0.005016734766501685,
+            "importance_std": 0.006258013339248947
+        },
+        {
+            "feature": "lon",
+            "importance_mean": -0.00559036454121653,
+            "importance_std": 0.0069716574660219745
+        }
+    ],
+    "risk_extortion": [
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.25776592228980794,
+            "importance_std": 0.027687677254882425
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": 0.11811523976429399,
+            "importance_std": 0.05027370091860451
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": 0.09978816172099089,
+            "importance_std": 0.042431962517249774
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": 0.051398642590331556,
+            "importance_std": 0.024885494611371108
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.04988339881992872,
+            "importance_std": 0.0149174368344025
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.04385791791968696,
+            "importance_std": 0.02158091086178569
+        },
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.04141234269485818,
+            "importance_std": 0.02802061219444227
+        },
+        {
+            "feature": "lat",
+            "importance_mean": 0.01659012083771936,
+            "importance_std": 0.013662181780612724
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": 0.0020416914868405024,
+            "importance_std": 0.006125074460521507
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        }
+    ],
+    "risk_money_theft": [
+        {
+            "feature": "is_transit",
+            "importance_mean": 0.05967664633605605,
+            "importance_std": 0.007966933823381556
+        },
+        {
+            "feature": "police_nearby",
+            "importance_mean": 0.03410537002015658,
+            "importance_std": 0.014097056678569315
+        },
+        {
+            "feature": "lon",
+            "importance_mean": 0.0018802821776539413,
+            "importance_std": 0.002063043978650693
+        },
+        {
+            "feature": "hour_cos",
+            "importance_mean": 0.001690758722299146,
+            "importance_std": 0.021021663473630655
+        },
+        {
+            "feature": "location_name",
+            "importance_mean": 0.0,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_sin",
+            "importance_mean": -0.00017710982382213025,
+            "importance_std": 0.005717380368860794
+        },
+        {
+            "feature": "is_crowded",
+            "importance_mean": -0.0015286525604931156,
+            "importance_std": 0.0
+        },
+        {
+            "feature": "day_cos",
+            "importance_mean": -0.0015437527591947331,
+            "importance_std": 0.0035008022391430364
+        },
+        {
+            "feature": "is_tourist_place",
+            "importance_mean": -0.0035788268905025955,
+            "importance_std": 0.005845493345635378
+        },
+        {
+            "feature": "hour_sin",
+            "importance_mean": -0.004481994942022038,
+            "importance_std": 0.005221595517672448
+        },
+        {
+            "feature": "lat",
+            "importance_mean": -0.02397066721270913,
+            "importance_std": 0.005028893766548088
+        },
+        {
+            "feature": "is_beach",
+            "importance_mean": -0.054982267489191924,
+            "importance_std": 0.01321472501609227
+        },
+        {
+            "feature": "area_cluster",
+            "importance_mean": -0.07167473002820246,
+            "importance_std": 0.009453872664908786
+        }
+    ]
+}

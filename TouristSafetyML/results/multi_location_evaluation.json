@@ -1,0 +1,167 @@
+{
+    "evaluation": "Five Repeated Location-Grouped Splits",
+    "number_of_runs": 5,
+    "random_seeds": [
+        42,
+        21,
+        35,
+        55,
+        75
+    ],
+    "test_size": 0.2,
+    "individual_runs": [
+        {
+            "run": 1,
+            "random_seed": 42,
+            "training_locations": 42,
+            "testing_locations": 11,
+            "training_records": 1075,
+            "testing_records": 185,
+            "exact_match_accuracy": 0.654054054054054,
+            "macro_precision": 0.7485925904792429,
+            "macro_recall": 0.7987453963508102,
+            "macro_f1": 0.7710250705976249,
+            "threat_macro_f1": {
+                "risk_harassment": 0.9692021562511015,
+                "risk_pickpocket": 0.6190166738030191,
+                "risk_scam": 0.307721195733814,
+                "risk_bag_snatching": 0.8213904916672666,
+                "risk_theft": 0.9400871459694988,
+                "risk_extortion": 0.647979797979798,
+                "risk_money_theft": 0.4616007402266944
+            }
+        },
+        {
+            "run": 2,
+            "random_seed": 21,
+            "training_locations": 42,
+            "testing_locations": 11,
+            "training_records": 1037,
+            "testing_records": 223,
+            "exact_match_accuracy": 0.6367713004484304,
+            "macro_precision": 0.7768004529656406,
+            "macro_recall": 0.8235215045877541,
+            "macro_f1": 0.7957904905078945,
+            "threat_macro_f1": {
+                "risk_harassment": 0.3318112633181126,
+                "risk_pickpocket": 0.6872935255090368,
+                "risk_scam": 0.6549230910933038,
+                "risk_bag_snatching": 0.9126909674720126,
+                "risk_theft": 0.5645403677058353,
+                "risk_extortion": 0.33031674208144796,
+                "risk_money_theft": 0.5703576373967435
+            }
+        },
+        {
+            "run": 3,
+            "random_seed": 35,
+            "training_locations": 42,
+            "testing_locations": 11,
+            "training_records": 1006,
+            "testing_records": 254,
+            "exact_match_accuracy": 0.5,
+            "macro_precision": 0.6778065894431154,
+            "macro_recall": 0.6624646733263989,
+            "macro_f1": 0.6697685447645019,
+            "threat_macro_f1": {
+                "risk_harassment": 0.7300753435999338,
+                "risk_pickpocket": 0.5716761681284963,
+                "risk_scam": 0.3,
+                "risk_bag_snatching": 0.6856002815514493,
+                "risk_theft": 0.6869516394489467,
+                "risk_extortion": 0.4824656824656825,
+                "risk_money_theft": 0.46773455943243475
+            }
+        },
+        {
+            "run": 4,
+            "random_seed": 55,
+            "training_locations": 42,
+            "testing_locations": 11,
+            "training_records": 1009,
+            "testing_records": 251,
+            "exact_match_accuracy": 0.43824701195219123,
+            "macro_precision": 0.6726401396303818,
+            "macro_recall": 0.5983322725344001,
+            "macro_f1": 0.6263527818164948,
+            "threat_macro_f1": {
+                "risk_harassment": 0.8078542942241261,
+                "risk_pickpocket": 0.27161483857554425,
+                "risk_scam": 0.312455003599712,
+                "risk_bag_snatching": 0.47083478868319945,
+                "risk_theft": 0.739080369661318,
+                "risk_extortion": 0.6146997929606625,
+                "risk_money_theft": 0.4820426487093153
+            }
+        },
+        {
+            "run": 5,
+            "random_seed": 75,
+            "training_locations": 42,
+            "testing_locations": 11,
+            "training_records": 917,
+            "testing_records": 343,
+            "exact_match_accuracy": 0.760932944606414,
+            "macro_precision": 0.9417456421080818,
+            "macro_recall": 0.9190058099824898,
+            "macro_f1": 0.9281550439784577,
+            "threat_macro_f1": {
+                "risk_harassment": 0.9876395447719336,
+                "risk_pickpocket": 0.910899304996949,
+                "risk_scam": 0.5540784506811095,
+                "risk_bag_snatching": 0.8433618953753181,
+                "risk_theft": 0.9678325246309818,
+                "risk_extortion": 0.6666666666666666,
+                "risk_money_theft": 0.8962118107495128
+            }
+        }
+    ],
+    "overall_summary": {
+        "exact_match_accuracy": {
+            "mean": 0.5980010622122179,
+            "standard_deviation": 0.12876085618020322
+        },
+        "macro_precision": {
+            "mean": 0.7635170829252925,
+            "standard_deviation": 0.10928119144935092
+        },
+        "macro_recall": {
+            "mean": 0.7604139313563707,
+            "standard_deviation": 0.1289067223315368
+        },
+        "macro_f1": {
+            "mean": 0.7582183863329948,
+            "standard_deviation": 0.11796827318572588
+        }
+    },
+    "threat_summary": {
+        "risk_harassment": {
+            "mean_macro_f1": 0.7653165204330415,
+            "standard_deviation": 0.2655066337843984
+        },
+        "risk_pickpocket": {
+            "mean_macro_f1": 0.6121001022026091,
+            "standard_deviation": 0.23051418755414838
+        },
+        "risk_scam": {
+            "mean_macro_f1": 0.42583554822158787,
+            "standard_deviation": 0.16700903994157734
+        },
+        "risk_bag_snatching": {
+            "mean_macro_f1": 0.7467756849498492,
+            "standard_deviation": 0.17486420060552615
+        },
+        "risk_theft": {
+            "mean_macro_f1": 0.7796984094833161,
+            "standard_deviation": 0.171510760250151
+        },
+        "risk_extortion": {
+            "mean_macro_f1": 0.5484257364308516,
+            "standard_deviation": 0.14160370886565354
+        },
+        "risk_money_theft": {
+            "mean_macro_f1": 0.5755894793029401,
+            "standard_deviation": 0.18452857331762018
+        }
+    }
+}
