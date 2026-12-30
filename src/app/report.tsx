@@ -20,6 +20,10 @@ const BG = "#F0F4F8";
 
 const STORAGE_KEY = "tourist_incident_reports";
 
+// Replace this with your personal laptop IPv4 address from `ipconfig`.
+// Example: http://192.168.1.10:8000
+const API_URL = "http://192.168.8.101:8000";
+
 const incidentTypes = [
   "Harassment",
   "Pickpocketing",
@@ -121,7 +125,7 @@ export default function ReportScreen() {
     }
   };
 
-  // Save incident report
+  // Submit to FastAPI and keep a local backup for the Saved Reports screen.
   const submitReport = async () => {
     if (!selectedType || !location.trim() || !description.trim()) {
       Alert.alert(
@@ -131,30 +135,95 @@ export default function ReportScreen() {
       return;
     }
 
+    if (description.trim().length < 5) {
+      Alert.alert(
+        "Description Too Short",
+        "Please enter at least 5 characters.",
+      );
+      return;
+    }
+
     try {
       setSubmitting(true);
 
+      const reportId = `INC-${Date.now()}`;
+      let serverSaved = false;
+      let serverId: string | undefined;
+      let pendingReason = "";
+
+      // The API requires real coordinates. A manually typed location without
+      // selected city/GPS coordinates is kept locally until coordinates exist.
+      if (latitude !== null && longitude !== null) {
+        try {
+          const response = await fetch(`${API_URL}/incidents`, {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              incident_type: selectedType.toLowerCase(),
+              description: description.trim(),
+              latitude,
+              longitude,
+              location_name: location.trim(),
+              reported_by: "Tourist",
+            }),
+          });
+
+          if (!response.ok) {
+            const errorBody = await response.text();
+            throw new Error(`API returned ${response.status}: ${errorBody}`);
+          }
+
+          const result = await response.json();
+          serverSaved = result?.success === true;
+          serverId = result?.incident?._id;
+          if (!serverSaved) {
+            throw new Error(
+              "The server did not confirm the incident submission.",
+            );
+          }
+        } catch (apiError) {
+          pendingReason =
+            "The server could not be reached. The report is saved on this device and has not yet been uploaded.";
+        }
+      } else {
+        pendingReason =
+          "Location coordinates are missing. The report is saved on this device and has not yet been uploaded.";
+      }
+
       const existingData = await AsyncStorage.getItem(STORAGE_KEY);
-      const reports = existingData ? JSON.parse(existingData) : [];
+      let reports: any[] = [];
+      if (existingData) {
+        try {
+          const parsed = JSON.parse(existingData);
+          reports = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          reports = [];
+        }
+      }
 
       const newReport = {
-        id: `INC-${Date.now()}`,
+        id: reportId,
+        serverId,
         incidentType: selectedType,
         location: location.trim(),
         latitude,
         longitude,
         description: description.trim(),
         dateTime: new Date().toISOString(),
-        status: "Submitted",
+        status: serverSaved ? "Submitted" : "Pending Sync",
       };
 
       reports.push(newReport);
-
       await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
 
       Alert.alert(
-        "Report Submitted Successfully",
-        "Your incident report has been saved on this device. Thank you for helping improve tourist safety in Sri Lanka!",
+        serverSaved ? "Report Submitted Successfully" : "Saved on This Device",
+        serverSaved
+          ? "Your incident report has been submitted to the safety system and saved on this device. Thank you for helping improve tourist safety in Sri Lanka!"
+          : pendingReason,
         [
           {
             text: "OK",
@@ -172,7 +241,7 @@ export default function ReportScreen() {
     } catch (error) {
       Alert.alert(
         "Submission Failed",
-        "Unable to save your report. Please try again.",
+        "The report could not be saved on this device. Please try again.",
       );
     } finally {
       setSubmitting(false);

@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
+import Incidents from "./pages/Incidents";
 import Overview from "./pages/Overview";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import RiskHeatmap from "./pages/RiskHeatmap";
@@ -9,10 +10,6 @@ import RiskHeatmap from "./pages/RiskHeatmap";
 import "./App.css";
 
 const pageDetails: Record<string, { title: string; description: string }> = {
-  incidents: {
-    title: "Incident Reports",
-    description: "Review, validate and manage tourist incident reports.",
-  },
   threats: {
     title: "Threat Intelligence",
     description: "Analyse the seven physical safety threat categories.",
@@ -56,6 +53,10 @@ function App() {
 
     if (activePage === "risk-heatmap") {
       return <RiskHeatmap />;
+    }
+
+    if (activePage === "incidents") {
+      return <Incidents />;
     }
 
     const details = pageDetails[activePage];
