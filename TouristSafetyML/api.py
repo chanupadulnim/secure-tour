@@ -10,6 +10,8 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from pymongo import MongoClient
+from bson import ObjectId
+from bson.errors import InvalidId
 from pymongo.errors import PyMongoError
 from dotenv import load_dotenv
 
@@ -217,6 +219,17 @@ class IncidentCreateRequest(BaseModel):
     longitude: float = Field(ge=-180, le=180)
     location_name: str = Field(min_length=2, max_length=160)
     reported_by: str = Field(default="anonymous", max_length=120)
+
+
+
+
+class IncidentStatusUpdateRequest(BaseModel):
+    verification_status: str = Field(pattern="^(verified|rejected)$")
+    reviewed_by: str = Field(
+        default="Dashboard Agent",
+        min_length=2,
+        max_length=120
+    )
 
 
 class AlertCreateRequest(BaseModel):
@@ -653,6 +666,79 @@ def get_incidents(
         return {"success": True, "count": len(records), "incidents": [mongo_document(x) for x in records]}
     except PyMongoError as error:
         raise HTTPException(status_code=500, detail=f"Could not retrieve incidents: {error}")
+
+
+# --------------------------------------------------
+# INCIDENT VERIFICATION
+# --------------------------------------------------
+
+@app.patch("/incidents/{incident_id}/status")
+def update_incident_status(
+    incident_id: str,
+    request: IncidentStatusUpdateRequest
+):
+    db = require_database()
+
+    try:
+        object_id = ObjectId(incident_id)
+    except (InvalidId, TypeError):
+        raise HTTPException(status_code=400, detail="Invalid incident ID.")
+
+    try:
+        incidents_collection = db["incidents"]
+        existing_incident = incidents_collection.find_one({"_id": object_id})
+
+        if existing_incident is None:
+            raise HTTPException(status_code=404, detail="Incident not found.")
+
+        if existing_incident.get("is_demo", False):
+            raise HTTPException(
+                status_code=403,
+                detail="Demo incidents cannot be verified."
+            )
+
+        if existing_incident.get("verification_status") != "pending":
+            raise HTTPException(
+                status_code=409,
+                detail="This incident has already been reviewed."
+            )
+
+        review_time = datetime.now(timezone.utc)
+        result = incidents_collection.update_one(
+            {
+                "_id": object_id,
+                "verification_status": "pending",
+                "is_demo": {"$ne": True}
+            },
+            {
+                "$set": {
+                    "verification_status": request.verification_status,
+                    "reviewed_by": request.reviewed_by.strip(),
+                    "reviewed_at": review_time
+                }
+            }
+        )
+
+        if result.modified_count != 1:
+            raise HTTPException(
+                status_code=409,
+                detail="Incident status changed. Please refresh and try again."
+            )
+
+        updated_incident = incidents_collection.find_one({"_id": object_id})
+        return {
+            "success": True,
+            "message": f"Incident {request.verification_status} successfully.",
+            "incident": mongo_document(updated_incident)
+        }
+
+    except HTTPException:
+        raise
+    except PyMongoError as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not update incident status: {error}"
+        )
 
 
 # --------------------------------------------------
